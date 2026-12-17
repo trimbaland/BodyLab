@@ -1,0 +1,16 @@
+name: Diagnostic unit checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          javac -d out app/src/main/java/com/bodylab/watch/Diagnostics.java tests/DiagnosticsTest.java
+          java -ea -cp out com.bodylab.watch.DiagnosticsTest
